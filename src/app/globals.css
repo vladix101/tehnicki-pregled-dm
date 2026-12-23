@@ -44,6 +44,8 @@ h2 { font-size: clamp(3.1rem, 8.2vw, 7.5rem); }
 .top nav a { text-decoration: none; font-weight: 600; font-size: 1.0625rem; padding: 0.5rem 0; text-shadow: 0 1px 10px rgb(5 10 28 / 0.7); }
 
 /* ---------- scena ---------- */
+/* Dodir na običan tekst u Chrome-u za Android otvara Google panel preko dna ekrana. Gde se skroluje i tapka, tekst se zato ne obeležava. */
+.scene, .yard, .dash { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .scene { position: relative; height: 760vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: #060b18; }
 /* Slika puni najveći mogući ekran, a tekst se drži najmanjeg: traka pregledača može da se krije bez rupe i skakanja. */
