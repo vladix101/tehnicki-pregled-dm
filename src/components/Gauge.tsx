@@ -21,8 +21,24 @@ export function Gauge() {
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let angle = -90;
       let lit = -1;
+      let max = 1;
+      let sceneEnd = 0;
+      let lastY = scrollY;
+      const measure = () => {
+        max = document.documentElement.scrollHeight - innerHeight;
+        sceneEnd = document.querySelector<HTMLElement>(".scene")!.offsetHeight - innerHeight;
+      };
+      const ro = new ResizeObserver(measure);
+      ro.observe(document.body);
+      // Posle scene se na telefonu sklanja kad se čita nadole, vraća se čim se krene nagore.
+      const onScroll = () => {
+        const d = scrollY - lastY;
+        if (Math.abs(d) < 8) return;
+        lastY = scrollY;
+        root.current?.classList.toggle("is-away", d > 0 && scrollY > sceneEnd && scrollY < max - 80);
+      };
+      addEventListener("scroll", onScroll, { passive: true });
       const tick = () => {
-        const max = document.documentElement.scrollHeight - innerHeight;
         const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
         const n = Math.round(p * segs.length);
         if (n !== lit) {
@@ -30,11 +46,17 @@ export function Gauge() {
           segs.forEach((s, i) => s.classList.toggle("is-lit", i < n));
         }
         const target = -82 + p * 164 + (still ? 0 : audio.bass() * 16);
-        angle += (target - angle) * 0.2;
+        // Kad kazaljka stigne, nema više posla ni potrošnje.
+        if (Math.abs(target - angle) < 0.05) return;
+        angle += (target - angle) * (1 - Math.pow(0.8, gsap.ticker.deltaRatio()));
         hand.setAttribute("transform", `rotate(${angle.toFixed(1)} 520 500)`);
       };
       gsap.ticker.add(tick);
-      return () => gsap.ticker.remove(tick);
+      return () => {
+        gsap.ticker.remove(tick);
+        ro.disconnect();
+        removeEventListener("scroll", onScroll);
+      };
     },
     { scope: root },
   );

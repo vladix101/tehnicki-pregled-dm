@@ -39,26 +39,26 @@ export function Scene() {
           let shown = 0;
           let dirty = true;
 
-          const frames = new Frames(`/seq/${kind}`, count, () => (dirty = true));
+          const frames = new Frames(`/seq/${kind}`, count, tall ? 7 : 10, () => (dirty = true));
 
-          const size = () => {
-            // Preko izvorne rezolucije nema šta da se dobije.
-            const k = Math.min(devicePixelRatio, 2, Math.max(w / cv.clientWidth, h / cv.clientHeight, 1));
-            cv.width = Math.round(cv.clientWidth * k);
-            cv.height = Math.round(cv.clientHeight * k);
-            dirty = true;
+          // Platno je u rezoluciji frejma, a na veličinu ekrana ga razvlači grafička (object-fit), ne procesor.
+          cv.width = w;
+          cv.height = h;
+          let focus = -1;
+          const aim = () => {
+            // Na uskom ekranu kabina se kadrira ka natpisu, a kad kamera izađe, ka sredini.
+            const next = tall ? gsap.utils.clamp(0.2, 0.5, 0.2 + (shown / count - 0.2) * 1.5) : 0.5;
+            if (next !== focus) cv.style.objectPosition = `${(focus = next) * 100}% 50%`;
           };
           const draw = (img: ImageBitmap, alpha: number) => {
-            // Na uskom ekranu kabina se kadrira ka natpisu, a kad kamera izađe, ka sredini.
-            const focus = tall ? gsap.utils.clamp(0.2, 0.5, 0.2 + (shown / count - 0.2) * 1.5) : 0.5;
-            const s = Math.max(cv.width / img.width, cv.height / img.height);
             g.globalAlpha = alpha;
-            g.drawImage(img, (cv.width - img.width * s) * focus, (cv.height - img.height * s) / 2, img.width * s, img.height * s);
+            g.drawImage(img, 0, 0);
           };
           const tick = () => {
             const gap = target - shown;
             if (Math.abs(gap) > 0.02) {
-              shown += gap * 0.16;
+              // Ista brzina na ekranu od 60 i od 120 Hz.
+              shown += gap * (1 - Math.pow(0.84, gsap.ticker.deltaRatio()));
               dirty = true;
             } else if (shown !== target) {
               shown = target;
@@ -70,15 +70,13 @@ export function Scene() {
             const i = Math.floor(shown);
             const base = frames.exact(i) ?? frames.nearest(Math.round(shown));
             if (!base) return;
+            aim();
             draw(base, 1);
             const next = frames.exact(i + 1);
             if (next && frames.exact(i) && shown > i) draw(next, shown - i);
             cv.classList.add("is-ready");
           };
 
-          size();
-          const ro = new ResizeObserver(size);
-          ro.observe(cv);
           gsap.ticker.add(tick);
 
           ScrollTrigger.create({
@@ -112,7 +110,6 @@ export function Scene() {
 
           return () => {
             gsap.ticker.remove(tick);
-            ro.disconnect();
             frames.destroy();
             cv.classList.remove("is-ready");
           };
