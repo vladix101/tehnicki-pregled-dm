@@ -4,7 +4,7 @@ export const site = {
   city: "Bogatić",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   phone: "064 228 7400",
-  email: "autocentarbogatic@gmail.com",
+  email: "autocentardm@gmail.com",
   address: "Narodnog fronta 149a (Bair)",
   hours: [
     { days: "Ponedeljak do petak", time: "07:30 do 15:30" },
