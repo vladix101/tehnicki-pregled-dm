@@ -77,6 +77,8 @@ h2 { font-size: clamp(3.1rem, 8.2vw, 7.5rem); }
 .ch-cabin { max-width: min(27rem, 34vw); }
 .ch-cabin h1 { font-size: clamp(2.7rem, 4.6vw, 4.6rem); }
 .ch-out, .ch-gate, .ch-air { visibility: hidden; }
+.ch-air { max-width: none; }
+.ch-air h2 { font-size: clamp(2.6rem, 4.6vw, 4.6rem); max-width: 13em; }
 
 .ignition { position: absolute; right: calc(var(--ivica) + clamp(0rem, 3vw, 4rem)); bottom: clamp(2.5rem, 9vh, 6rem); width: clamp(8.25rem, 11vw, 10.5rem); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #3a4048, #14171c 68%); box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.22), inset 0 -10px 22px rgb(0 0 0 / 0.65), 0 0 0 7px #0a0d13, 0 0 0 8px rgb(255 255 255 / 0.14), 0 20px 50px rgb(0 0 0 / 0.6); transition: transform 140ms var(--ease-out); }
 .ignition:active { transform: scale(0.96); }
