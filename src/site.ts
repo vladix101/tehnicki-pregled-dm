@@ -1,8 +1,10 @@
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 /** Svi podaci o firmi na jednom mestu. Prazno polje se ne prikazuje na sajtu. */
 export const site = {
   name: "Tehnički pregled D&M",
   city: "Bogatić",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000"),
   phone: "064 228 7400",
   email: "autocentardm@gmail.com",
   address: "Narodnog fronta 149a (Bair)",
