@@ -1,0 +1,211 @@
+:root {
+  /* iz logotipa */
+  --plava: #336fa1;
+  --grafit: #34383d;
+  /* iz scene: boja objekta, sumrak, instrument tabla */
+  --fasada: #1c4f9c;
+  --noc: #0b1530;
+  --noc-2: #101d3f;
+  --cilibar: #ffab4a;
+  --stop: #ff5b45;
+  --beton: #ced2d5;
+  --papir: #f3f6fa;
+  --vakel: #7f1230;
+
+  --naslov: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+  --tekst: "Sofia Sans Variable", system-ui, sans-serif;
+  --ivica: clamp(1.25rem, 4.5vw, 5rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--noc); }
+body { margin: 0; font: 400 1.125rem/1.55 var(--tekst); color: var(--papir); background: var(--noc); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cilibar); outline-offset: 4px; }
+.nowrap { white-space: nowrap; }
+
+h1, h2, h3 { font-family: var(--naslov); font-style: italic; font-weight: 900; line-height: 0.9; letter-spacing: -0.012em; text-wrap: balance; }
+h2 { font-size: clamp(3.1rem, 8.2vw, 7.5rem); }
+
+/* ---------- zaglavlje ---------- */
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem var(--ivica); }
+.logo img { width: clamp(84px, 8vw, 118px); }
+.top nav { margin-right: 8.4rem; display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); }
+.top nav a { text-decoration: none; font-weight: 600; font-size: 1.0625rem; padding: 0.5rem 0; text-shadow: 0 1px 10px rgb(5 10 28 / 0.7); }
+
+/* ---------- scena ---------- */
+.scene { position: relative; height: 760vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #060b18; }
+.stage-shake { position: absolute; inset: 0; }
+.stage canvas, .poster, .engine-off, .engine-off img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage canvas { opacity: 0; }
+.stage canvas.is-ready { opacity: 1; }
+.stage-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(24deg, rgb(5 9 24 / 0.9), rgb(5 9 24 / 0.62) 22%, transparent 47%); }
+
+.is-igniting .stage-shake { animation: engine 1.9s linear 0.05s; }
+@keyframes engine {
+  0%, 100% { transform: none; }
+  4%, 12%, 20%, 28% { transform: translate(1px, 1px) scale(1.008); }
+  8%, 16%, 24%, 32% { transform: translate(-1px, 0) scale(1.008); }
+  42% { transform: translate(3px, 3px) scale(1.012) rotate(0.12deg); }
+  46% { transform: translate(-3px, -1px) scale(1.012) rotate(-0.12deg); }
+  50% { transform: translate(2px, -2px) scale(1.012); }
+  54% { transform: translate(-2px, 2px) scale(1.012); }
+  60%, 72%, 84% { transform: translate(1px, 0) scale(1.006); }
+  66%, 78%, 90% { transform: translate(-1px, 1px) scale(1.006); }
+}
+/* kontakt brava: tabla dva puta trepne, pa ostane upaljena */
+.engine-off .is-starting { display: block; opacity: 0; animation: contact 0.9s linear; }
+@keyframes contact {
+  0%, 12% { opacity: 1; }
+  14%, 24% { opacity: 0.1; }
+  26%, 44% { opacity: 0.9; }
+  46%, 56% { opacity: 0.25; }
+  60%, 70% { opacity: 0.75; }
+  78%, 100% { opacity: 0; }
+}
+
+.chapter { position: absolute; left: var(--ivica); bottom: clamp(2rem, 7vh, 5rem); max-width: min(44rem, 62vw); text-shadow: 0 2px 24px rgb(5 9 24 / 0.6); }
+.chapter p { font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.45; max-width: 34ch; margin-top: 1rem; }
+.chapter .actions { margin-top: 1.6rem; }
+.ch-cabin { max-width: min(27rem, 34vw); }
+.ch-cabin h1 { font-size: clamp(2.7rem, 4.6vw, 4.6rem); }
+.ch-out, .ch-gate, .ch-air { visibility: hidden; }
+
+.ignition { position: absolute; right: calc(var(--ivica) + clamp(0rem, 3vw, 4rem)); bottom: clamp(2.5rem, 9vh, 6rem); width: clamp(8.25rem, 11vw, 10.5rem); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #3a4048, #14171c 68%); box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.22), inset 0 -10px 22px rgb(0 0 0 / 0.65), 0 0 0 7px #0a0d13, 0 0 0 8px rgb(255 255 255 / 0.14), 0 20px 50px rgb(0 0 0 / 0.6); transition: transform 140ms var(--ease-out); }
+.ignition:active { transform: scale(0.96); }
+.ignition-ring { position: absolute; inset: 9%; border-radius: 50%; border: 3px solid var(--cilibar); box-shadow: 0 0 16px rgb(255 150 50 / 0.65), inset 0 0 12px rgb(255 150 50 / 0.4); animation: breathe 2.2s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: 0.4; } }
+.ignition-label { font: italic 900 clamp(1.55rem, 2.1vw, 2rem) / 0.92 var(--naslov); max-width: 4.6em; text-align: center; }
+.ignition.is-on { cursor: default; }
+.ignition.is-on .ignition-ring { animation: none; border-color: #6db4f2; box-shadow: 0 0 18px rgb(80 160 255 / 0.7), inset 0 0 12px rgb(80 160 255 / 0.4); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.4rem 1.5rem; background: var(--cilibar); color: #1a1206; font-weight: 700; text-decoration: none; border-radius: 4px; text-shadow: none; transition: transform 140ms var(--ease-out), background-color 160ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #ffc079; }
+  .btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
+  .top nav a:hover, .foot a:hover { text-decoration: underline; }
+}
+
+/* ---------- merač / zvuk ---------- */
+.gauge { position: fixed; z-index: 10; right: var(--ivica); top: 1rem; width: 6.6rem; padding: 0.65rem 0.6rem 0.5rem; border-radius: 10px; background: rgb(9 16 38 / 0.86); display: grid; justify-items: center; gap: 0.35rem; transition: transform 140ms var(--ease-out); }
+.gauge:active { transform: scale(0.96); }
+.gauge span { font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+.gauge-seg { fill: rgb(255 255 255 / 0.26); transition: fill 200ms ease; }
+.gauge-seg.is-lit { fill: #5fa8e6; }
+
+/* ---------- usluge: dvorište odozgo ---------- */
+.yard { position: relative; background: var(--beton) url("/beton.webp"); color: #14181d; overflow: clip; }
+.track { padding-top: clamp(5rem, 11vw, 10rem); }
+.yard h2 { padding: 0 var(--ivica); max-width: 9em; color: var(--fasada); position: relative; z-index: 2; }
+.track { position: relative; }
+.track-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.skid { stroke: #17191c; stroke-linejoin: round; opacity: 0.74; }
+.track-lines { -webkit-mask: url("/guma.webp"); mask: url("/guma.webp"); }
+.track-car { position: absolute; left: 0; top: 0; width: clamp(92px, 13vw, 190px); will-change: transform; filter: drop-shadow(0 6px 10px rgb(10 14 22 / 0.5)); }
+.stops { position: relative; z-index: 2; padding: clamp(6rem, 14vw, 13rem) var(--ivica) clamp(9rem, 20vw, 20rem); display: grid; gap: clamp(8rem, 19vw, 19rem); }
+.stop { max-width: min(31rem, 42vw); }
+.stop:nth-child(even) { justify-self: end; margin-right: max(7.5rem, 8vw); }
+.stop h3 { font-size: clamp(2.6rem, 5vw, 4.75rem); }
+.stop p { margin-top: 0.9rem; font-size: clamp(1.125rem, 1.35vw, 1.3125rem); max-width: 36ch; }
+
+/* ---------- priprema: kontrolna tabla ---------- */
+.prep { background: linear-gradient(#10141b, #1b2028 60%, #14181f); padding: clamp(5rem, 11vw, 10rem) var(--ivica); }
+.dash { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 7rem); align-items: center; max-width: 90rem; margin: 0 auto; }
+.dash h2 { font-size: clamp(3.1rem, 6.4vw, 6.25rem); }
+.top .top-call { font-weight: 800; }
+.dash-screen { margin-top: clamp(1.8rem, 3vw, 2.8rem); min-height: 11.5rem; padding: 1.4rem 1.6rem; color: var(--cilibar); background: #090a0c; border-radius: 6px; box-shadow: inset 0 0 0 2px rgb(255 171 74 / 0.4), inset 0 0 44px rgb(255 140 40 / 0.12); }
+.dash-screen strong { display: block; font: italic 900 2.5rem/1 var(--naslov); }
+.dash-screen p { margin-top: 0.7rem; color: #ffd3a0; max-width: 44ch; }
+.lamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.4rem, 3vw, 2.8rem) clamp(0.6rem, 1.6vw, 1.5rem); }
+.lamp { width: 100%; display: grid; justify-items: center; gap: 0.75rem; transition: transform 140ms var(--ease-out); --boja: var(--cilibar); }
+.lamp-red { --boja: var(--stop); }
+.lamp:active { transform: scale(0.95); }
+.lamp svg { width: min(100%, 6.5rem); fill: none; stroke: var(--boja); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--boja) 75%, transparent)); transition: stroke 160ms ease; }
+.lamp span { font-size: 1.0625rem; font-weight: 600; line-height: 1.2; text-align: center; transition: color 160ms ease; }
+.lamp[aria-pressed="true"] svg { stroke: #434b56; filter: none; }
+.lamp[aria-pressed="true"] span { color: #98a1ac; }
+
+/* ---------- traktori ---------- */
+.farm { background: #dde4ec; color: #14181d; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+.farm > img { width: 100%; height: 100%; min-height: 34rem; max-height: max(46rem, 48vw); align-self: start; position: sticky; top: 0; object-fit: cover; object-position: 50% 60%; }
+.farm-text { padding: clamp(4rem, 8vw, 8rem) var(--ivica); align-self: center; }
+.farm h2 { color: var(--fasada); font-size: clamp(3.1rem, 6.4vw, 6.25rem); }
+.farm p { margin: 1.4rem 0 2rem; font-size: clamp(1.125rem, 1.35vw, 1.3125rem); max-width: 48ch; }
+.farm details { border-top: 2px solid #14181d; }
+.farm details:last-child { border-bottom: 2px solid #14181d; }
+.farm summary { cursor: pointer; padding: 0.95rem 0; font-weight: 700; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+.farm summary::-webkit-details-marker { display: none; }
+.farm summary::after { content: ""; width: 0.7rem; height: 0.7rem; border: solid var(--fasada); border-width: 0 3px 3px 0; rotate: 45deg; margin-right: 0.35rem; transition: rotate 200ms var(--ease-out); }
+.farm details[open] summary::after { rotate: 225deg; }
+.farm details ul { padding: 0 0 1.4rem 1.2rem; list-style: disc; display: grid; gap: 0.35rem; }
+
+/* ---------- vakel ---------- */
+.vakel { background: var(--vakel); padding: clamp(5rem, 11vw, 10rem) var(--ivica); position: relative; overflow: clip; }
+.vakel-text { max-width: 90rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.4rem clamp(2rem, 6vw, 7rem); align-items: end; }
+.vakel h2 { font-size: clamp(3.8rem, 13vw, 12.5rem); line-height: 0.82; grid-row: span 2; }
+.vakel p { font-size: clamp(1.1875rem, 1.5vw, 1.4375rem); }
+.vakel .vakel-note { font-size: 1.0625rem; color: #f3ccd6; }
+
+/* ---------- kontakt ---------- */
+.find { background: var(--fasada); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 7rem); padding: clamp(5rem, 10vw, 9rem) var(--ivica); align-items: center; }
+.find h2 { font-size: clamp(3.1rem, 6.6vw, 6.5rem); }
+.find-text > p { margin-top: 1.2rem; font-size: clamp(1.125rem, 1.35vw, 1.3125rem); max-width: 40ch; }
+.find dl { margin: clamp(1.8rem, 3vw, 2.6rem) 0; display: grid; gap: 1.1rem; }
+.find dt { color: #bcd5f5; }
+.find dd { font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.photos img { width: 100%; height: 100%; object-fit: cover; }
+.photos img:first-child { grid-column: span 2; aspect-ratio: 5 / 4; object-position: 50% 8%; }
+.photos img:not(:first-child) { grid-column: span 2; aspect-ratio: 16 / 8; }
+
+.foot { padding: 1.8rem var(--ivica); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; font-size: 0.9375rem; color: #b4c0d8; }
+
+@media (max-width: 1240px) {
+  .top nav a:nth-last-child(n + 3) { display: none; }
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 799px) {
+  body { font-size: 1.0625rem; }
+  .top nav { margin-right: 0; }
+  .top nav a:not(:last-child) { display: none; }
+  .gauge { top: auto; right: 0.75rem; bottom: 0.75rem; width: 5.4rem; padding: 0.55rem 0.5rem 0.45rem; }
+  .gauge span { font-size: 0.75rem; }
+  .chapter { max-width: none; right: var(--ivica); bottom: 6.75rem; }
+  .chapter h2 { font-size: clamp(2.7rem, 12vw, 4rem); }
+  .ch-cabin { max-width: none; bottom: 1.75rem; right: 7rem; }
+  .ch-cabin p { font-size: 1.0625rem; margin-top: 0.6rem; }
+  .ignition { left: 50%; right: auto; translate: -50% 0; bottom: 24.5svh; width: 7.25rem; }
+  .stop, .stop:nth-child(even) { max-width: none; margin: 0 0 0 clamp(7rem, 36vw, 12rem); justify-self: stretch; }
+  .stops { gap: 7.5rem; padding-top: 16rem; padding-bottom: 12rem; }
+  .farm > img { position: static; min-height: 0; aspect-ratio: 16 / 10; }
+  .dash, .find, .farm, .vakel-text { grid-template-columns: minmax(0, 1fr); }
+  .lamps { grid-template-columns: repeat(4, 1fr); gap: 1.4rem 0.5rem; }
+  .lamp span { font-size: 0.875rem; }
+  .dash-screen { min-height: 12.5rem; }
+  .foot { padding-bottom: 7rem; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .poster, .engine-off img { object-position: 20% 50%; }
+  .stage-shade { background: linear-gradient(to top, rgb(5 9 24 / 0.92), rgb(5 9 24 / 0.5) 26%, transparent 46%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scene { height: auto; }
+  .stage { position: relative; }
+  .engine-off, .ch-out, .ch-gate { display: none; }
+  .ignition-ring { animation: none; }
+  .motion-only { display: none; }
+  .ch-air { display: none; }
+}

@@ -1,0 +1,57 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { audio } from "@/audio";
+import { useAudio } from "./useAudio";
+import { arc, segments } from "./gauge-paths";
+
+gsap.registerPlugin(useGSAP);
+
+/** Merač iz logotipa: polja pokazuju koliko je stranice pređeno, kazaljka igra na bas. Klik pali i gasi muziku. */
+export function Gauge() {
+  const { on } = useAudio();
+  const root = useRef<HTMLButtonElement>(null);
+
+  useGSAP(
+    () => {
+      const segs = gsap.utils.toArray<SVGPathElement>(".gauge-seg");
+      const hand = root.current!.querySelector<SVGGElement>(".gauge-hand")!;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let angle = -90;
+      let lit = -1;
+      const tick = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+        const n = Math.round(p * segs.length);
+        if (n !== lit) {
+          lit = n;
+          segs.forEach((s, i) => s.classList.toggle("is-lit", i < n));
+        }
+        const target = -82 + p * 164 + (still ? 0 : audio.bass() * 16);
+        angle += (target - angle) * 0.2;
+        hand.setAttribute("transform", `rotate(${angle.toFixed(1)} 520 500)`);
+      };
+      gsap.ticker.add(tick);
+      return () => gsap.ticker.remove(tick);
+    },
+    { scope: root },
+  );
+
+  return (
+    <button ref={root} type="button" className="gauge" aria-pressed={on} onClick={() => void audio.toggle()}>
+      <svg viewBox="165 236 722 270" aria-hidden="true">
+        <path d={arc} fill="#fff" />
+        {segments.map((d) => (
+          <path key={d} d={d} className="gauge-seg" />
+        ))}
+        <g className="gauge-hand">
+          <path d="M512 500 520 336 528 500Z" fill="#ffab4a" />
+        </g>
+        <circle cx="520" cy="496" r="17" fill="#ffab4a" />
+      </svg>
+      <span>{on ? "Ugasi muziku" : "Pusti muziku"}</span>
+    </button>
+  );
+}
