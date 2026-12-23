@@ -27,7 +27,10 @@ export function Scene() {
         { tall: "(max-aspect-ratio: 4/5)", wide: "(min-aspect-ratio: 4/5)", still: "(prefers-reduced-motion: reduce)" },
         (c) => {
           const { tall, still } = c.conditions as { tall: boolean; still: boolean };
-          if (still) return;
+          if (still) {
+            root.current!.classList.remove("in-cabin");
+            return;
+          }
           const cv = canvas.current!;
           const g = cv.getContext("2d", { alpha: false })!;
           const kind = tall ? "m" : "d";
@@ -86,6 +89,7 @@ export function Scene() {
               const p = gsap.utils.clamp(0, 1, (progress - HOLD_START) / (HOLD_END - HOLD_START));
               // Ceo broj: kad se skrol zaustavi, slika je uvek oštar, pravi frejm.
               target = Math.round(p * (count - 1));
+              root.current!.classList.toggle("in-cabin", progress < 0.12);
               audio.setOutside(gsap.utils.clamp(0, 1, (p - 0.3) / 0.4));
             },
           });
@@ -102,7 +106,7 @@ export function Scene() {
           tl.to(".ch-cabin", { autoAlpha: 0, yPercent: -10, duration: 0.05 }, 0.1);
           tl.to(".ignition", { autoAlpha: 0, duration: 0.04 }, 0.1);
           inOut(".ch-out", 0.4, 0.55);
-          inOut(".ch-gate", 0.63, 0.78);
+          inOut(".ch-in", 0.63, 0.78);
           inOut(".ch-air", 0.88, 1, true);
           tl.set({}, {}, 1);
 
@@ -124,7 +128,7 @@ export function Scene() {
   };
 
   return (
-    <section ref={root} className="scene" aria-label="Iz kabine do kapije tehničkog pregleda">
+    <section ref={root} className="scene in-cabin" aria-label="Iz kabine do hale tehničkog pregleda">
       <div className="stage">
         <div className="stage-shake" onAnimationEnd={() => root.current?.classList.remove("is-igniting")}>
           <picture>
@@ -142,42 +146,57 @@ export function Scene() {
         </div>
         <div className="stage-shade" aria-hidden="true" />
 
-        <div className="chapter ch-cabin">
-          <h1>
-            Tehnički pregled <span className="nowrap">D&amp;M</span> {site.city}
-          </h1>
-          <p>
-            Sediš za volanom, hala je pravo ispred.{" "}
-            <span className="motion-only">{started ? "Skroluj da izađeš iz auta." : "Upali motor, pa skroluj da izađeš iz auta."}</span>
-          </p>
-        </div>
+        <div className="stage-ui">
+          <div className="chapter ch-cabin">
+            <h1>
+              <span className="line">Tehnički pregled</span> <span className="line lit">D&amp;M {site.city}</span>
+            </h1>
+            <p>Pregled, registracija i osiguranje na jednom mestu.</p>
+            <p className="hint motion-only">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="m4 7 6 6 6-6" />
+              </svg>
+              Skroluj
+            </p>
+          </div>
 
-        <button type="button" className={`ignition${started ? " is-on" : ""}`} onClick={ignite} disabled={started}>
-          <span className="ignition-ring" aria-hidden="true" />
-          <span className="ignition-label">{started ? "Motor radi" : "Upali motor"}</span>
-        </button>
+          <button type="button" className={`ignition${started ? " is-on" : ""}`} onClick={ignite} disabled={started}>
+            <span className="ignition-knob" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 4v7M7.5 6.8a7 7 0 1 0 9 0" />
+              </svg>
+            </span>
+            {started ? "Motor radi" : "Upali motor"}
+          </button>
 
-        <div className="chapter ch-out">
-          <h2>Izađi. Ključeve ostavi nama.</h2>
-          <p>Pregled radimo mi, ti samo sačekaj.</p>
-        </div>
+          <div className="chapter ch-out">
+            <h2>
+              <span className="line">Ti izađi.</span> <span className="line lit">Auto je na nama.</span>
+            </h2>
+            <p>Kočnice, svetla, gume, upravljanje i izduvni gasovi. Sve proverimo, ti samo sačekaj.</p>
+          </div>
 
-        <div className="chapter ch-gate">
-          <h2>Kapija je otvorena.</h2>
-          <p>Tehnički pregled i registracija na istom mestu. Usput platiš i račune, preko Vakela.</p>
-        </div>
+          <div className="chapter ch-in">
+            <h2>
+              <span className="line">Dođeš na pregled,</span> <span className="line lit">odeš registrovan.</span>
+            </h2>
+            <p>Kod nas završavaš i registraciju, prenos vlasništva i osiguranje.</p>
+          </div>
 
-        <div className="chapter ch-air">
-          <h2>Plavi krov u Bogatiću. Ne možeš da promašiš.</h2>
-          <div className="actions">
-            {site.phone && (
-              <a className="btn" href={telHref(site.phone)}>
-                Pozovi {site.phone}
+          <div className="chapter ch-air">
+            <h2>
+              <span className="line">Plavi krov u Bogatiću.</span> <span className="line lit">Ne možeš da promašiš.</span>
+            </h2>
+            <div className="actions">
+              {site.phone && (
+                <a className="btn" href={telHref(site.phone)}>
+                  Pozovi <span className="wide-only">&nbsp;{site.phone}</span>
+                </a>
+              )}
+              <a className={site.phone ? "btn btn-ghost" : "btn"} href={site.maps} target="_blank" rel="noopener">
+                Otvori mapu
               </a>
-            )}
-            <a className={site.phone ? "btn btn-ghost" : "btn"} href={site.maps} target="_blank" rel="noopener">
-              Otvori mapu
-            </a>
+            </div>
           </div>
         </div>
       </div>

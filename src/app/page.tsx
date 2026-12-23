@@ -1,8 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
+import { Bills } from "@/components/Bills";
 import { Checklist } from "@/components/Checklist";
 import { Gauge } from "@/components/Gauge";
+import { Machines } from "@/components/Machines";
 import { Scene } from "@/components/Scene";
 import { Track } from "@/components/Track";
+import { Week } from "@/components/Week";
 import { site, telHref } from "@/site";
 
 const jsonLd = {
@@ -25,7 +28,7 @@ const jsonLd = {
 };
 
 const stops = [
-  { title: "Uđeš kroz plavu kapiju", text: "Primamo putnička vozila, teretna do 3,5 t, prikolice do 0,75 t, traktore sa prikolicama i radne mašine." },
+  { title: "Dođeš kod nas", text: "Primamo putnička vozila, teretna do 3,5 t, prikolice do 0,75 t, traktore sa prikolicama i radne mašine." },
   { title: "Auto ide na pregled", text: "Kočnice na valjcima, svetla, upravljanje, gume, izduvni gasovi. Sve što odlučuje da li bezbedno staješ i vidiš li se na putu." },
   { title: "Registracija je na istom mestu", text: "Naša agencija završi registraciju, prenos vlasništva, kupoprodajni ugovor, ovlašćenje i osiguranje. Možeš da dođeš najranije 30 dana pre isteka." },
   { title: "Usput platiš račune", text: "Sve uplate završiš kod nas, preko platne institucije Vakel. Bez čekanja u redu." },
@@ -81,27 +84,6 @@ export default function Page() {
           <Checklist />
         </section>
 
-        <section id="traktori" className="farm" aria-labelledby="traktori-naslov">
-          <img src="/hala-traktori.webp" alt="Dva zelena traktora ispred hale Tehnički pregled D&M" width={714} height={414} loading="lazy" />
-          <div className="farm-text">
-            <h2 id="traktori-naslov">Mačva vozi i traktore.</h2>
-            <p>
-              Izgubljeni papiri više nisu kraj priče. Za poljoprivrednu mašinu stariju od 10 godina vlasništvo dokazuješ
-              izjavom dva svedoka, uz dokaz o prijavljenom gazdinstvu. Pozovi nas pre dolaska da proverimo tvoj slučaj.
-            </p>
-            {machines.map((m) => (
-              <details key={m.name}>
-                <summary>{m.name}: šta da spremiš</summary>
-                <ul>
-                  {m.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
-                </ul>
-              </details>
-            ))}
-          </div>
-        </section>
-
         <section id="vakel" className="vakel" aria-labelledby="vakel-naslov">
           <div className="vakel-text">
             <h2 id="vakel-naslov">Plati račune bez čekanja.</h2>
@@ -116,49 +98,55 @@ export default function Page() {
               </a>
             </p>
           </div>
+          <Bills />
+        </section>
+
+        <section id="traktori" className="farm" aria-labelledby="traktori-naslov">
+          <div className="farm-photo">
+            <img src="/hala-traktori.webp" alt="Dva zelena traktora ispred hale Tehnički pregled D&M" width={714} height={414} loading="lazy" />
+          </div>
+          <div className="farm-text">
+            <h2 id="traktori-naslov">
+              <span className="line">Mačva vozi</span> <span className="line lit">i traktore.</span>
+            </h2>
+            <p>
+              Izgubljeni papiri više nisu kraj priče. Za poljoprivrednu mašinu stariju od 10 godina vlasništvo dokazuješ
+              izjavom dva svedoka, uz dokaz o prijavljenom gazdinstvu. Pozovi nas pre dolaska da proverimo tvoj slučaj.
+            </p>
+            <Machines machines={machines} />
+          </div>
         </section>
 
         <section id="kontakt" className="find" aria-labelledby="kontakt-naslov">
           <div className="find-text">
-            <h2 id="kontakt-naslov">Prepoznaćeš nas po natpisu.</h2>
-            <p>Tu smo od 2014. godine. Pozovi i zakaži termin pre nego što kreneš.</p>
+            <h2 id="kontakt-naslov">Zakaži termin.</h2>
+            <a className="big-call" href={telHref(site.phone)}>
+              {site.phone}
+            </a>
+            <div className="hours">
+              <Week open={5} />
+              {site.hours.map((h) => (
+                <p key={h.days}>
+                  {h.days}: <strong className="nowrap">{h.time}</strong>
+                </p>
+              ))}
+            </div>
             <dl>
               <div>
                 <dt>Adresa</dt>
-                <dd>{site.address}, {site.city}</dd>
+                <dd>
+                  {site.address}, {site.city}
+                </dd>
               </div>
-              {site.phone && (
-                <div>
-                  <dt>Telefon</dt>
-                  <dd>
-                    <a href={telHref(site.phone)}>{site.phone}</a>
-                  </dd>
-                </div>
-              )}
-              {site.email && (
-                <div>
-                  <dt>Mejl</dt>
-                  <dd>
-                    <a href={`mailto:${site.email}`}>{site.email}</a>
-                  </dd>
-                </div>
-              )}
-              {site.hours.length > 0 && (
-                <div>
-                  <dt>Radno vreme</dt>
-                  {site.hours.map((h) => (
-                    <dd key={h.days}>
-                      {h.days}: {h.time}
-                    </dd>
-                  ))}
-                </div>
-              )}
+              <div>
+                <dt>Mejl</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </dd>
+              </div>
             </dl>
             <div className="actions">
-              <a className="btn" href={telHref(site.phone)}>
-                Pozovi
-              </a>
-              <a className="btn btn-ghost" href={site.maps} target="_blank" rel="noopener">
+              <a className="btn" href={site.maps} target="_blank" rel="noopener">
                 Otvori mapu
               </a>
               <a className="btn btn-ghost" href={site.instagram} target="_blank" rel="noopener">
@@ -167,8 +155,7 @@ export default function Page() {
             </div>
           </div>
           <div className="photos">
-            <img src="/hala-ford.webp" alt="Plavi oldtajmer ispred otvorene kapije hale Tehnički pregled D&M" width={738} height={730} loading="lazy" />
-            <img src="/hala-dron.webp" alt="Hala, dvorište i plavi zid snimljeni iz vazduha" width={738} height={396} loading="lazy" />
+            <img src="/hala-ford.webp" alt="Plavi oldtajmer ispred otvorene hale Tehnički pregled D&M" width={738} height={730} loading="lazy" />
           </div>
         </section>
       </main>

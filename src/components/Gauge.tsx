@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP);
 
 /** Merač iz logotipa: polja pokazuju koliko je stranice pređeno, kazaljka igra na bas. Klik pali i gasi muziku. */
 export function Gauge() {
-  const { on } = useAudio();
+  const { on, started } = useAudio();
   const root = useRef<HTMLButtonElement>(null);
 
   useGSAP(
@@ -40,7 +40,7 @@ export function Gauge() {
   );
 
   return (
-    <button ref={root} type="button" className="gauge" aria-pressed={on} onClick={() => void audio.toggle()}>
+    <button ref={root} type="button" className={`gauge${started ? " is-started" : ""}`} aria-pressed={on} onClick={() => void audio.toggle()}>
       <svg viewBox="165 236 722 270" aria-hidden="true">
         <path d={arc} fill="#fff" />
         {segments.map((d) => (
@@ -50,6 +50,10 @@ export function Gauge() {
           <path d="M512 500 520 336 528 500Z" fill="#ffab4a" />
         </g>
         <circle cx="520" cy="496" r="17" fill="#ffab4a" />
+      </svg>
+      <svg className="gauge-speaker" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" />
+        <path d={on ? "M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" : "m16 9.5 5 5m0-5-5 5"} />
       </svg>
       <span>{on ? "Ugasi muziku" : "Pusti muziku"}</span>
     </button>
